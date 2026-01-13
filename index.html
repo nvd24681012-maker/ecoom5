@@ -1,0 +1,290 @@
+<!DOCTYPE html>  
+<html>
+<head>
+<title>RAVVIYA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:poppins;}
+body{
+  background:url("1768293647722.jpg") no-repeat center fixed;
+  background-size:cover;
+  min-height:200vh;
+}
+
+/* -------- Search Bar -------- */
+.nav{
+  width:100%;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* SEARCH BOX */
+.search-box{
+  width:96%;
+  max-width:1600px;
+  margin-top:12px;
+  background:white;
+  border-radius:45px;
+  border:3px solid gold;
+  display:flex;
+  align-items:center;
+  padding:10px 22px;
+  gap:12px;
+}
+.search-box input{
+  flex:1;
+  padding:18px 20px;
+  border:none;
+  font-size:22px;
+  outline:none;
+  border-radius:40px;
+}
+.search-icon{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:3px solid black;
+  background:transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+.search-icon svg{
+  width:26px;
+  height:26px;
+  fill:transparent;
+  stroke:black;
+  stroke-width:2.2;
+}
+
+/* -------- Collection Bar -------- */
+.collection{
+  margin-top:10px;
+  padding:15px;
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+}
+.collection-item{
+  min-width:160px;
+  background:#ffffffdd;
+  padding:15px;
+  border-radius:20px;
+  text-align:center;
+  font-weight:700;
+  backdrop-filter:blur(6px);
+}
+
+/* -------- BIG PREMIUM FRAME -------- */
+.big-frame{
+  width:60%;
+  height:420px;
+  margin:20px auto;
+  background:#ffffffdd;
+  border-radius:35px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+.big-scroll{
+  display:flex;
+  height:100%;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+}
+.big-card{
+  min-width:100%;
+  text-align:center;
+}
+.big-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* -------- Titles -------- */
+.section-title{
+  text-align:center;
+  color:white;
+  margin-top:10px;
+  font-size:28px;
+  font-weight:800;
+  text-shadow:2px 2px 10px black;
+}
+
+/* ===== Infinite Manual Scroll ===== */
+.infinity-box{
+  overflow-x:auto;
+  padding:25px 0;
+}
+.infinity-track{
+  display:flex;
+  gap:25px;
+}
+.infinity-item{
+  min-width:220px;
+  background:#ffffffdd;
+  border-radius:20px;
+  padding:10px;
+  text-align:center;
+}
+.infinity-item img{
+  width:170px;
+  height:170px;
+  border-radius:15px;
+  object-fit:cover;
+}
+
+/* -------- STATIC FIXED BOTTOM MENU -------- */
+.menu{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9999;
+
+  display:flex;
+  gap:70px;
+  background:#000000b0;
+  padding:18px 45px;
+  border-radius:45px;
+}
+.menu button{
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:65px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+.menu span{
+  font-size:20px;
+}
+.menu button:hover{
+  color:gold;
+}
+
+/* -------- Responsive -------- */
+@media (max-width:900px){
+.search-box{width:96%;}
+.big-frame{
+  width:90%;
+  height:450px;
+}
+.infinity-item{
+  min-width:200px;
+}
+.menu{
+  gap:35px;
+  padding:15px 25px;
+}
+.menu button{
+  font-size:45px;
+}
+.menu span{
+  font-size:14px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- COLLECTION + SEARCH -->
+<div class="nav">
+  <div class="collection">
+    <div class="collection-item">RAVVIYA COLLECTION</div>
+    <div class="collection-item">Premium Makeup</div>
+    <div class="collection-item">Luxury Jewellery</div>
+    <div class="collection-item">Branded Beauty</div>
+    <div class="collection-item">Trending Fashion</div>
+  </div>
+
+  <div class="search-box">
+    <div class="search-icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7"></circle>
+        <line x1="15" y1="15" x2="21" y2="21"></line>
+      </svg>
+    </div>
+    <input type="text" placeholder="Search Products...">
+  </div>
+</div>
+
+<!-- BIG FRAME -->
+<div class="big-frame">
+  <div class="big-scroll">
+    <div class="big-card"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"></div>
+    <div class="big-card"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"></div>
+    <div class="big-card"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"></div>
+  </div>
+</div>
+
+<!-- PREMIUM PRODUCTS -->
+<h2 class="section-title">Premium Products</h2>
+<div class="infinity-box" id="premiumBox">
+  <div class="infinity-track" id="premiumTrack">
+    <div class="infinity-item"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"><h3>1</h3></div>
+    <div class="infinity-item"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"><h3>2</h3></div>
+    <div class="infinity-item"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"><h3>3</h3></div>
+    <div class="infinity-item"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"><h3>4</h3></div>
+    <div class="infinity-item"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"><h3>5</h3></div>
+  </div>
+</div>
+
+<!-- MORE COLLECTION -->
+<h2 class="section-title">More Collection</h2>
+<div class="infinity-box" id="moreBox">
+  <div class="infinity-track" id="moreTrack">
+    <div class="infinity-item"><img src="https://www.slideteam.net/media/catalog/product/cache/1280x720/b/e/beauty_brand_pitch_deck_ppt_template_slide01.jpg"><h3>1</h3></div>
+    <div class="infinity-item"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&auto=format&fit=crop&q=60"><h3>2</h3></div>
+    <div class="infinity-item"><img src="https://i.pinimg.com/1200x/19/5d/2c/195d2cadb023d5a41800d8e870eac33c.jpg"><h3>3</h3></div>
+    <div class="infinity-item"><img src="https://www.slideteam.net/media/catalog/product/cache/1280x720/b/e/beauty_brand_pitch_deck_ppt_template_slide01.jpg"><h3>4</h3></div>
+    <div class="infinity-item"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&auto=format&fit=crop&q=60"><h3>5</h3></div>
+  </div>
+</div>
+
+<!-- FIXED MENU -->
+<div class="menu">
+<button>🏠 <span>Home</span></button>
+<button>📦 <span>Orders</span></button>
+<button>🛒 <span>Cart</span></button>
+<button>👤 <span>Account</span></button>
+</div>
+
+<script>
+function makeInfinite(boxId, trackId){
+ let box = document.getElementById(boxId);
+ let track = document.getElementById(trackId);
+
+ let items = [...track.children];
+ items.forEach(i=>track.appendChild(i.cloneNode(true)));
+ items.forEach(i=>track.insertBefore(i.cloneNode(true), track.firstChild));
+
+ box.scrollLeft = track.scrollWidth/3;
+
+ box.addEventListener("scroll", ()=>{
+   let max = track.scrollWidth;
+   let current = box.scrollLeft;
+
+   if(current < max/6){
+     box.scrollLeft = current + max/3;
+   }
+   else if(current > max/2){
+     box.scrollLeft = current - max/3;
+   }
+ });
+}
+makeInfinite("premiumBox","premiumTrack");
+makeInfinite("moreBox","moreTrack");
+</script>
+
+</body>
+</html>
